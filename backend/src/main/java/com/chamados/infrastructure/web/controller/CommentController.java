@@ -35,6 +35,8 @@ public class CommentController {
                                                       Authentication authentication) {
         User author = userService.getById(authentication.getName());
         Ticket ticket = commentService.addComment(TicketId.of(ticketId), author, request.text());
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        String requesterName = userService.getById(ticket.requesterId()).name();
+        String assigneeName = ticket.assigneeId() != null ? userService.getById(ticket.assigneeId()).name() : null;
+        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket, requesterName, assigneeName));
     }
 }

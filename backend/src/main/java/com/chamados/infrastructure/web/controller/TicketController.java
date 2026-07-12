@@ -38,7 +38,7 @@ public class TicketController {
         List<Ticket> tickets = actor.role() == UserRole.CLIENT
                 ? ticketService.listByRequester(actor.id())
                 : ticketService.listAll();
-        return ResponseEntity.ok(tickets.stream().map(TicketWebMapper::toResponse).collect(Collectors.toList()));
+        return ResponseEntity.ok(tickets.stream().map(this::toResponse).collect(Collectors.toList()));
     }
 
     @GetMapping("/{id}")
@@ -46,7 +46,7 @@ public class TicketController {
         User actor = currentUser(authentication);
         Ticket ticket = ticketService.getById(TicketId.of(id));
         assertCanView(actor, ticket);
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PostMapping
@@ -54,42 +54,48 @@ public class TicketController {
         User actor = currentUser(authentication);
         Ticket ticket = ticketService.create(request.title(), request.description(), request.priority(),
                 request.category(), actor.id());
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PatchMapping("/{id}/start")
     public ResponseEntity<TicketResponse> start(@PathVariable String id, Authentication authentication) {
         Ticket ticket = ticketService.start(TicketId.of(id), currentUser(authentication));
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PatchMapping("/{id}/resolve")
     public ResponseEntity<TicketResponse> resolve(@PathVariable String id, Authentication authentication) {
         Ticket ticket = ticketService.resolve(TicketId.of(id), currentUser(authentication));
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PatchMapping("/{id}/reopen")
     public ResponseEntity<TicketResponse> reopen(@PathVariable String id, Authentication authentication) {
         Ticket ticket = ticketService.reopen(TicketId.of(id), currentUser(authentication));
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PatchMapping("/{id}/close")
     public ResponseEntity<TicketResponse> close(@PathVariable String id, Authentication authentication) {
         Ticket ticket = ticketService.close(TicketId.of(id), currentUser(authentication));
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     @PatchMapping("/{id}/assign")
     @PreAuthorize("hasAnyRole('ADMIN','TECHNICIAN')")
     public ResponseEntity<TicketResponse> assign(@PathVariable String id, @Valid @RequestBody AssignTicketRequest request) {
         Ticket ticket = ticketService.assign(TicketId.of(id), request.technicianId());
-        return ResponseEntity.ok(TicketWebMapper.toResponse(ticket));
+        return ResponseEntity.ok(toResponse(ticket));
     }
 
     private User currentUser(Authentication authentication) {
         return userService.getById(authentication.getName());
+    }
+
+    private TicketResponse toResponse(Ticket ticket) {
+        String requesterName = userService.getById(ticket.requesterId()).name();
+        String assigneeName = ticket.assigneeId() != null ? userService.getById(ticket.assigneeId()).name() : null;
+        return TicketWebMapper.toResponse(ticket, requesterName, assigneeName);
     }
 
     private void assertCanView(User actor, Ticket ticket) {

@@ -40,7 +40,7 @@ export function TicketDetailPage() {
 
   return (
     <div className="page">
-      <div className="card">
+      <div className="card frame">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 style={{ margin: 0 }}>{ticket.title}</h2>
           <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -50,7 +50,8 @@ export function TicketDetailPage() {
         </div>
         <p>{ticket.description}</p>
         <p style={{ fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-          Categoria: {ticket.category}
+          Categoria: {ticket.category} - Solicitante: {ticket.requesterName}
+          {ticket.assigneeName && ` - Agente: ${ticket.assigneeName}`}
           {ticket.dueDate && ` - Prazo: ${new Date(ticket.dueDate).toLocaleString()}`}
         </p>
 
@@ -66,7 +67,7 @@ export function TicketDetailPage() {
         )}
       </div>
 
-      <div className="card">
+      <div className="card frame">
         <h3>Historico</h3>
         <TicketTimeline comments={ticket.comments} />
 

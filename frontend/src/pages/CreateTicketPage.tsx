@@ -12,7 +12,9 @@ export function CreateTicketPage() {
 
   return (
     <div className="page" style={{ maxWidth: '520px' }}>
-      <h2>Abrir novo chamado</h2>
+      <h1 className="page-title" style={{ marginBottom: '1rem' }}>
+        Abrir novo chamado
+      </h1>
       <TicketForm onSubmit={handleSubmit} />
     </div>
   );

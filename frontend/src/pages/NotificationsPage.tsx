@@ -6,8 +6,12 @@ export function NotificationsPage() {
 
   return (
     <div className="page">
-      <h2>Notificacoes</h2>
-      {loading ? <p>Carregando...</p> : <NotificationList notifications={notifications} onMarkAsRead={markAsRead} />}
+      <h1 className="page-title" style={{ marginBottom: '1rem' }}>
+        Notificacoes
+      </h1>
+      <div className="card frame">
+        {loading ? <p>Carregando...</p> : <NotificationList notifications={notifications} onMarkAsRead={markAsRead} />}
+      </div>
     </div>
   );
 }

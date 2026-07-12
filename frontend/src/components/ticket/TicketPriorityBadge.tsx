@@ -8,5 +8,5 @@ const LABELS: Record<TicketPriority, string> = {
 };
 
 export function TicketPriorityBadge({ priority }: { priority: TicketPriority }) {
-  return <span className={`badge priority-${priority.toLowerCase()}`}>{LABELS[priority]}</span>;
+  return <span className={`badge-outline priority-${priority.toLowerCase()}`}>{LABELS[priority]}</span>;
 }

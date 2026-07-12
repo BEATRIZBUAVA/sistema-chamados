@@ -13,7 +13,7 @@ public final class TicketWebMapper {
     private TicketWebMapper() {
     }
 
-    public static TicketResponse toResponse(Ticket ticket) {
+    public static TicketResponse toResponse(Ticket ticket, String requesterName, String assigneeName) {
         List<CommentResponse> comments = ticket.comments().stream()
                 .map(TicketWebMapper::toResponse)
                 .collect(Collectors.toList());
@@ -26,7 +26,9 @@ public final class TicketWebMapper {
                 ticket.priority(),
                 ticket.category(),
                 ticket.requesterId(),
+                requesterName,
                 ticket.assigneeId(),
+                assigneeName,
                 ticket.createdAt(),
                 ticket.updatedAt(),
                 ticket.closedAt(),

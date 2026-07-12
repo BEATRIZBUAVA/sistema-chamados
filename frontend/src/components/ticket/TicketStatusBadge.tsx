@@ -8,5 +8,5 @@ const LABELS: Record<TicketStatus, string> = {
 };
 
 export function TicketStatusBadge({ status }: { status: TicketStatus }) {
-  return <span className={`badge status-${status.toLowerCase()}`}>{LABELS[status]}</span>;
+  return <span className={`badge-outline status-${status.toLowerCase()}`}>{LABELS[status]}</span>;
 }

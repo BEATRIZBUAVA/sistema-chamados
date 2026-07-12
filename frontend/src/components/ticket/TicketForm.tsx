@@ -30,7 +30,7 @@ export function TicketForm({ onSubmit }: TicketFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card">
+    <form onSubmit={handleSubmit} className="card frame">
       <div className="field">
         <label htmlFor="title">Titulo</label>
         <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} required minLength={3} />

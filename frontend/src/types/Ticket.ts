@@ -22,7 +22,9 @@ export interface Ticket {
   priority: TicketPriority;
   category: TicketCategory;
   requesterId: string;
+  requesterName: string;
   assigneeId: string | null;
+  assigneeName: string | null;
   createdAt: string;
   updatedAt: string;
   closedAt: string | null;
